@@ -222,6 +222,17 @@ sequenceDiagram
     rm->>ReactApp: RM Nginx forwards to UI
     ReactApp->>auth: Initiate fetchUserType
     auth->>RM: GET /api/v1/check-auth/mtls_or_jwt
+    RM->>auth: 403 has mTLS (as user browser does not supply it for https//fqdn)
+    auth->>RM: GET /api/v1/check-auth/mtls_or_jwt
+    RM->>auth: 403, no jwt or mtls
+    auth->>Router: Give user /login please
+    Router->>login: Navigate user to /login
+    login->>ReactApp: Give user /login
+    ReactApp->>User: User redirects to /login
+    User->>ReactApp: Presses the "Login with keys" button
+    ReactApp->>ReactApp: Link to https//mtls.fqdn
+    ReactApp->>auth: Initiate fetchUserType
+    auth->>RM: GET /api/v1/check-auth/mtls_or_jwt
     RM->>auth: 200 has mTLS
     auth->>RM: GET /api/v1/check-auth/validuser
     RM->>auth: 200 is valid user
@@ -230,4 +241,5 @@ sequenceDiagram
     auth->>Router: Let user to /app/admin/* paths
     Router->>ReactApp: Redirect user to /app/admin
     ReactApp->>User: /app/admin
+    Note over ReactApp: All user<->server comms encrypted with mTLS
     end
