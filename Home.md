@@ -72,14 +72,19 @@ sequenceDiagram
     note right of User: 2. OTP login sequence
     User->>login: User supplies OTP to /login
     login->>RM: GET /api/v1/firstuser/check-code
-    RM->>login: Return 200 for admincode
-    login->>RM: POST /api/v1/token/code/exchange, OTP if it was admin one
-    RM->>login: Give admin JWT
-    login->>login: Save admin JWT to localStorage
-    Note over Login: or
     login->>RM: GET /api/v1/enrollment/invitecode
-    note over login: Check code for firstuser (admin) code, /invitecode for basic users
+
+    alt: OTP is admincode
+      RM->>login: Return 200 for admincode
+      login->>RM: POST /api/v1/token/code/exchange, OTP if it was admin one
+      RM->>login: Give admin JWT
+      login->>login: Save admin JWT to localStorage
+
+ 
+    else: OTP is basic user code
     RM->>login: Return 200 for invitecode
+    end
+
     login->>auth: Set OTPVerified true, save to userTypeContext
     auth->>Router: Give user /login/callsign
     Router->>auth: Is user OTPVerified or JWT or mTLS?
@@ -95,16 +100,18 @@ sequenceDiagram
     login->>ReactApp: Redirect user to /login/callsign
     ReactApp->>User: /login/callsign
     User->>login: User gives their callsign "JANNE"
+
+    alt earlier, OTP was admincode
     login->>RM: POST /api/v1/firstuser/add-admin jwt, callsign 
     RM->>login: 200 and new admin JWT
     login->>login: Save new admin JWT to localStorage
-    Note over login: or
+    login->>Router: Let user to /login/createmtls
+
+    else earlier, OTP was invitecode
     login->>RM: POST /api/v1/enrollment/invitecode/enroll callsign, invitecode
     RM->>auth: Return 200 and JWT for callsign "JANNE"
     auth->>auth: Save jwt, callsign, approvalCode to localStorage
-    auth->>Router: Let user to /login/enrollment or /login/createmtls
-    Note over Router: If OTPCode used was admin, let user to /login/createmtls
-    Note over Router: This is based on response by /firstuser/check-code or /invitecode
+    auth->>Router: Let user to /login/enrollment
     end
 ````
 
