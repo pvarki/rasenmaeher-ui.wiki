@@ -39,21 +39,21 @@ sequenceDiagram
     rect rgb(20, 20, 20)
     note right of User: 1. New user sequence
     rm->>ReactApp: RM Nginx forwards to UI
-    ReactApp->>ReactApp: User navigated to /
-    ReactApp->>auth: Check where they can go
-    ReactApp->>auth: Initiate fetchUserType
+    ReactApp->>ReactApp: User navigated to /whatever
+    ReactApp->>auth: Check where they can go, init fetchUserType
     auth->>RM: GET /api/v1/check-auth/mtls_or_jwt
     RM->>auth: 403, no jwt or mtls
     auth->>Router: Give user /login please
-    Router->>login: Navigate user to /login
-    login->>ReactApp: Give user /login
+    Router->>login: Get LoginView
+    login->>ReactApp: Navigate user to /login
     ReactApp->>User: User redirects to /login
     ReactApp->>auth: Initiate fetchUserType
     auth->>RM: GET /api/v1/check-auth/mtls_or_jwt
     RM->>auth: 403, no jwt or mtls
-    auth->>Router: Give user /login
-    Router->>ReactApp: Redirect user to /login
-    ReactApp->>User: /login
+    auth->>Router: Give user /login please
+    Router->>login: Get LoginView
+    login->>ReactApp: Navigate user to /login
+    ReactApp->>User: User redirects to /login
     end
 ```
 ### 1.2. OTP login sequence
@@ -68,7 +68,7 @@ sequenceDiagram
     participant app as /app/*
     participant RM
 
-    rect rgb(25, 25, 25)
+   rect rgb(25, 25, 25)
     note right of User: 2. OTP login sequence
     User->>login: User supplies OTP to /login
     login->>RM: GET /api/v1/firstuser/check-code
@@ -79,14 +79,15 @@ sequenceDiagram
     auth->>Router: Give user /login/callsign
     Router->>auth: Is user OTPVerified or JWT or mTLS?
     auth->>Router: Response, User is OTPVerified
-    Router->>login: Navigate user to /login/callsign
+    Router->>login: Give CallsignSetupView
     login->>ReactApp: Redirect user to /login/callsign on success
     ReactApp->>auth: Initiate fetchUserType
     auth->>RM: GET /api/v1/check-auth/mtls_or_jwt
     RM->>auth: 403
     auth->>auth: But otpVerified is true, let them to /login/callsign
     auth->>Router: Give user /login/callsign
-    Router->>ReactApp: Redirect user to /login/callsign
+    Router->>login: Give CallsignSetupView
+    login->>ReactApp: Redirect user to /login/callsign
     ReactApp->>User: /login/callsign
     User->>login: User gives their callsign "JANNE"
     login->>RM: GET /api/v1/token/code/exchange to get JWT for callsign
@@ -117,7 +118,8 @@ rect rgb(35, 35, 35)
     auth->>RM: GET /api/v1/check-auth/validuser
     RM->>auth: 403 not valid user
     auth->>Router: Give user /login/enrollment
-    Router->>ReactApp: Redirect user to /login/enrollment
+    Router->>login: Get EnrollmentView
+    login->>ReactApp: Redirect user to /login/enrollment
     ReactApp->>User: /login/enrollment
     ReactApp->>ReactApp: User sees their approvalCode & approvallink as QR & copy
     Note over ReactApp: Awaits accepting by an Admin
@@ -135,8 +137,8 @@ sequenceDiagram
     participant login as /login/*
     participant app as /app/*
     participant RM
- rect rgb(35, 35, 35)
-    note right of User: 4. Get mTLS sequence
+rect rgb(35, 35, 35)
+    note right of User: 4. Createmtls sequence
     User->>ReactApp: Navigates to /login/callsign
     ReactApp->>auth: Initiate fetchUserType
     auth->>RM: GET /api/v1/check-auth/mtls_or_jwt
@@ -144,13 +146,16 @@ sequenceDiagram
     auth->>RM: GET /api/v1/check-auth/validuser
     RM->>auth: 403 not valid user
     auth->>Router: Give user /login/createmtls
-    Router->>ReactApp: Redirect user to /login/createmtls
+    Router->>login: Get CreateMtlsView
+    login->>ReactApp: Redirect user to /login/createmtls
     ReactApp->>User: /login/createmtls
     User->>login: User attempts to DL their mTLS key
     login->>RM: GET /api/v1/enduserpfx
     RM->>login: Return mTLS key for Janne
     login->>User: Downloads the mTLS key for Janne
+    User->>User: Install mTLS key for their device
     end
+
 ```
 
 ### 1.5. Start using the app with mTLS (admin)
