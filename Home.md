@@ -39,8 +39,8 @@ sequenceDiagram
     rect rgb(20, 20, 20)
     note right of User: 1. New user sequence
     rm->>ReactApp: RM Nginx forwards to UI
-    ReactApp->>Router: User navigated to /
-    Router->>auth: Check where they can go
+    ReactApp->>ReactApp: User navigated to /
+    ReactApp->>auth: Check where they can go
     ReactApp->>auth: Initiate fetchUserType
     auth->>RM: GET /api/v1/check-auth/mtls_or_jwt
     RM->>auth: 403, no jwt or mtls
