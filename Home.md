@@ -74,14 +74,12 @@ sequenceDiagram
     login->>RM: GET /api/v1/firstuser/check-code
     login->>RM: GET /api/v1/enrollment/invitecode
 
-    alt: OTP is admincode
-      RM->>login: Return 200 for admincode
-      login->>RM: POST /api/v1/token/code/exchange, OTP if it was admin one
-      RM->>login: Give admin JWT
-      login->>login: Save admin JWT to localStorage
-
- 
-    else: OTP is basic user code
+    alt OTP is admincode
+    RM->>login: Return 200 for admincode
+    login->>RM: POST /api/v1/token/code/exchange, OTP if it was admin one
+    RM->>login: Give admin JWT
+    login->>login: Save admin JWT to localStorage
+    else OTP is basic user code
     RM->>login: Return 200 for invitecode
     end
 
@@ -112,6 +110,7 @@ sequenceDiagram
     RM->>auth: Return 200 and JWT for callsign "JANNE"
     auth->>auth: Save jwt, callsign, approvalCode to localStorage
     auth->>Router: Let user to /login/enrollment
+    end
     end
 ````
 
