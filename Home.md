@@ -1,15 +1,29 @@
 # Rasenmaeher UI docs
 
 # Sequence diagrams for app behaviour
-- 1. Navigating to the app the first time
-- 2. OTP login sequence
-- 3. Enrollment sequence (if OTP was not admin otp)
-- 4. Get mTLS key sequence
-- 5. Use app with mTLS
-- 6. Reconnect to the app at any time (with https://mtls.fqdn)
-- 7. Reconnect to the app at any time (with https://fqdn)
+## 1. Enrollment flow 
+- 1.1. Navigating to the app the first time
+- 1.2. OTP login sequence
+- 1.3. Enrollment sequence (if OTP was not admin otp)
+- 1.4. Get mTLS key sequence
 
-### 1. Navigating to the app the first time
+## 2. Use app with mTLS flow
+- 2.1. Use app with mTLS
+- 2.2. Reconnect to the app at any time (with https://mtls.fqdn)
+- 2.3. Reconnect to the app at any time (with https://fqdn)
+
+## 3. User management flow
+- 3.1. Create, activate, inactivate, delete invitecodes
+- 3.2. Approve user enrollment
+- 3.3. Promote and demote user
+- 3.4. Revoke user
+
+## 4. Get product data flow
+- As of 1.0, TAK product directly integrated to RM UI
+- 4.1. Get product items flow
+
+# 1. Enrollment flow 
+### 1.1. Navigating to the app the first time
 ```mermaid
 sequenceDiagram
     actor User
@@ -40,7 +54,7 @@ sequenceDiagram
     ReactApp->>User: /login
     end
 ```
-### 2. OTP login sequence
+### 1.2. OTP login sequence
 ```mermaid
 sequenceDiagram
     actor User
@@ -81,7 +95,7 @@ sequenceDiagram
     end
 ````
 
-### 3. Enrollment sequence (if OTP was /enrollment/invitecode/enroll 200)
+### 1.3. Enrollment sequence (if OTP was /enrollment/invitecode/enroll 200)
 ```mermaid
 sequenceDiagram
     actor User
@@ -108,7 +122,7 @@ rect rgb(35, 35, 35)
     end
 ```
 
-### 4. Get mTLS key sequence
+### 1.4. Get mTLS key sequence
 ```mermaid
 sequenceDiagram
     actor User
@@ -137,7 +151,7 @@ sequenceDiagram
     end
 ```
 
-### 5. Using the app with mTLS (admin)
+### 1.5. Start using the app with mTLS (admin)
 ```mermaid
 sequenceDiagram
     actor User
@@ -163,8 +177,8 @@ rect rgb(35, 35, 35)
     ReactApp->>User: /app/admin
     end
 ```
-
-### 6. Reconnecting to the app at any time (with https://mtls.fqdn)
+# 2. Use app with mTLS flow
+### 2.1. Reconnecting to the app at any time (with https://mtls.fqdn)
 ```mermaid
 sequenceDiagram
     actor User
@@ -191,7 +205,7 @@ rect rgb(35, 35, 35)
     end
 ```
 
-### 7. Reconnecting to the app by any time (with https://fqdn)
+### 2.2. Reconnecting to the app by any time (with https://fqdn)
 ```mermaid
 sequenceDiagram
     actor User
