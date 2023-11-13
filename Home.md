@@ -6,9 +6,9 @@
 - 1.2. OTP login sequence
 - 1.3. Enrollment sequence (if OTP was not admin otp)
 - 1.4. Get mTLS key sequence
+- 1.5. Start using the app with mTLS key
 
 ## 2. Use app with mTLS flow
-- 2.1. Use app with mTLS
 - 2.2. Reconnect to the app at any time (with https://mtls.fqdn)
 - 2.3. Reconnect to the app at any time (with https://fqdn)
 
